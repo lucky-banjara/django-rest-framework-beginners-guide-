@@ -11,6 +11,10 @@ from employees.models import Employee
 from .serializers import EmployeeSerializer 
 from rest_framework import mixins, generics , viewsets 
 
+
+from blogs.models import Blog, Comment 
+from blogs.serializers import BlogSerializer, CommentSerializer 
+
 # 1. Manual way to convert to Json Response
 
 """
@@ -22,7 +26,6 @@ def studentsView(request):
 """
 
 # 2. using Serializer
-
 
 
 @api_view(['GET', 'POST'])
@@ -200,4 +203,24 @@ class EmployeeViewset(viewsets.ViewSet):
 class EmployeeViewset(viewsets.ModelViewSet):
     queryset = Employee.objects.all()
     serializer_class = EmployeeSerializer
-    
+
+# for blogs app
+
+class BlogView(generics.ListCreateAPIView):
+    queryset = Blog.objects.all()
+    serializer_class = BlogSerializer
+
+class CommentView(generics.ListCreateAPIView):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
+
+class BlogDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Blog.objects.all()
+    serializer_class = BlogSerializer
+    lookup_field = 'pk'
+
+
+class CommentDetailView(generics.RetrieveUpdateDestroyAPIView):
+    queryset = Comment.objects.all()
+    serializer_class = CommentSerializer
+    lookup_field = 'pk'

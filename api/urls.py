@@ -18,5 +18,13 @@ urlpatterns = [
     # path('employees/<int:pk>/', views.EmployeeDetail.as_view()),
 
     # 6 using viewsets
-    path('', include(router.urls) )
+    path('', include(router.urls) ),
+
+    #for blogs
+    path('blogs/', views.BlogView.as_view()),
+    path('comments/', views.CommentView.as_view()),
+
+    path('blogs/<int:pk>/', views.BlogDetailView.as_view()),
+    path('comments/<int:pk>/', views.CommentDetailView.as_view()),
+
 ]
